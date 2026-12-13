@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casablanca 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
+
+    <header class="brand">
+      <h1>Casablanca</h1>
+      <p id="meta">Loading map data…</p>
+    </header>
+
+    <div class="fps" id="fps" aria-live="off">– fps</div>
+
+    <nav class="hud" id="hud" aria-label="Map controls" hidden>
+      <div class="group" role="group" aria-label="Camera views" id="presets"></div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="group" role="group" aria-label="Layers">
+        <label class="toggle" style="--sw: #8aa4cf"><input type="checkbox" data-layer="buildings" checked /><i></i>Buildings</label>
+        <label class="toggle" style="--sw: #0e4a91"><input type="checkbox" data-layer="water" checked /><i></i>Water</label>
+        <label class="toggle" style="--sw: #f5a524"><input type="checkbox" data-layer="roads" checked /><i></i>Roads</label>
+        <label class="toggle" style="--sw: #ff4d4d"><input type="checkbox" data-layer="transit" checked /><i></i>Transit</label>
+        <label class="toggle" style="--sw: #4ade80"><input type="checkbox" data-layer="trees" checked /><i></i>Trees</label>
+        <label class="toggle" style="--sw: #2dd4bf"><input type="checkbox" data-layer="landmarks" checked /><i></i>Landmarks</label>
+      </div>
+    </nav>
+
+    <div class="loader" id="loader">
+      <div class="loader-card">
+        <p class="loader-title" id="loader-title">Building Casablanca</p>
+        <ul id="loader-steps"></ul>
+        <p class="loader-error" id="loader-error" hidden></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
