@@ -1,0 +1,91 @@
+:root {
+  --bg: #070b12;
+  --panel: rgba(12, 18, 29, 0.72);
+  --panel-line: rgba(160, 185, 220, 0.16);
+  --text: #e6edf7;
+  --muted: #8b9ab3;
+  --amber: #f5a524;
+  --coral: #ff4d4d;
+  --cyan: #38bdf8;
+  --radius: 14px;
+  font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+.brand { position: fixed; top: 20px; left: 24px; pointer-events: none; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.brand h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+.brand p { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+.fps {
+  position: fixed; top: 22px; right: 24px; font-size: 0.75rem; color: var(--muted);
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+
+.hud {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 8px 10px;
+  max-width: calc(100vw - 24px);
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px;
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+.hud[hidden] { display: none; }
+.group { display: flex; align-items: center; gap: 4px; }
+.divider { width: 1px; align-self: stretch; background: var(--panel-line); }
+
+.hud button {
+  font: inherit; font-size: 0.8rem; color: var(--muted); background: transparent;
+  border: 0; border-radius: 999px; padding: 8px 13px; cursor: pointer; white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.hud button:hover { color: var(--text); background: rgba(160, 185, 220, 0.1); }
+.hud button[aria-pressed='true'] { color: #07101d; background: var(--text); }
+
+.toggle {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--muted);
+  padding: 8px 10px; border-radius: 999px; cursor: pointer; user-select: none; white-space: nowrap;
+  transition: color 0.15s;
+}
+.toggle:hover { color: var(--text); }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle i {
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--sw); background: transparent;
+  box-shadow: 0 0 0 0 transparent; transition: background 0.15s, box-shadow 0.15s;
+}
+.toggle input:checked + i { background: var(--sw); box-shadow: 0 0 10px var(--sw); }
+.toggle input:checked ~ * { color: inherit; }
+.toggle:has(input:checked) { color: var(--text); }
+.hud button:focus-visible, .toggle:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.landmark {
+  position: absolute; left: 0; top: 0; font-size: 0.72rem; color: var(--text); white-space: nowrap;
+  padding: 3px 9px; border-radius: 999px; background: rgba(7, 11, 18, 0.7);
+  border: 1px solid var(--c, var(--panel-line)); will-change: transform;
+}
+
+.loader { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); transition: opacity 0.6s; z-index: 5; }
+.loader.done { opacity: 0; pointer-events: none; }
+.loader-card { width: min(360px, 86vw); }
+.loader-title { margin: 0 0 14px; font-size: 1.1rem; font-weight: 600; }
+.loader ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+.loader li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; border: 2px solid var(--muted); vertical-align: -1px; }
+.loader li.done { color: var(--text); }
+.loader li.done::before { background: var(--cyan); border-color: var(--cyan); }
+.loader li.fail { color: var(--coral); }
+.loader li.fail::before { border-color: var(--coral); }
+.loader-error { margin: 16px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--coral); white-space: pre-wrap; }
+
+@media (max-width: 860px) {
+  .hud { flex-direction: column; border-radius: var(--radius); gap: 6px; bottom: 12px; }
+  .divider { width: auto; height: 1px; align-self: stretch; }
+  .group { flex-wrap: wrap; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader, .hud button, .toggle i { transition: none; }
+}
